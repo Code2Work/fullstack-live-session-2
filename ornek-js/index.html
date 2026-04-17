@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>JS: Liste + Döngü + DOM — 15 Nisan 2026</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <h1>JavaScript: Liste + Döngü + DOM</h1>
+  <p class="sub">Canlı ders — 15 Nisan 2026 · ~30 dk</p>
+
+  <p>Geçen hafta <strong>tek elemana</strong> dokunmayı öğrendik. Bu hafta <strong>çok elemanla</strong> nasıl
+    konuşuruz?</p>
+
+  <!-- ============================================================= -->
+  <section>
+    <h2>1. Elle yazmak vs Diziden üretmek</h2>
+    <p>Solda 3 kart elle yazılı. Sağda aynı kartlar bir diziden üretiliyor. "Ekle" butonuna basınca ne olacak?</p>
+
+    <button class="primary" onclick="bolum1_ekle()">➕ Dizi'ye ürün ekle</button>
+    <button onclick="bolum1_sifirla()">🔄 Sıfırla</button>
+
+    <div class="panels">
+      <div class="panel bad">
+        <h3>❌ Elle yazılmış (sabit)</h3>
+        <div class="card">Elma</div>
+        <div class="card">Armut</div>
+        <div class="card">Kiraz</div>
+      </div>
+      <div class="panel good">
+        <h3>✅ Diziden üretiliyor</h3>
+        <div id="bolum1-liste"></div>
+      </div>
+    </div>
+
+    <div class="hint success">
+      <strong>Kural:</strong> Ekrandaki görünüm her zaman veriden üretilir. Veri değişince görünüm kendiliğinden
+      güncellenir.
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <section>
+    <h2>2. Diziyi dolaşmak: for ve forEach</h2>
+    <p>Dizinin üstünden tek tek geçmenin iki yolu. Butonlara bas, hem aşağıdaki siyah kutuya hem de F12 Console'a
+      yazıyor.</p>
+
+    <div class="dizi-box" id="bolum2-dizi"></div>
+
+    <button onclick="bolum2_for()">🔁 for ile yazdır</button>
+    <button onclick="bolum2_forEach()">✨ forEach ile yazdır</button>
+    <button onclick="bolum2_ekle()">➕ Ürün ekle</button>
+    <button onclick="bolum2_temizle()">🧹 Kutuyu temizle</button>
+
+    <div id="cikti"></div>
+
+    <pre>// for
+for (let i = 0; i &lt; urunler.length; i++) {
+  console.log(i, urunler[i]);
+}
+
+// forEach — daha temiz
+urunler.forEach((urun, i) =&gt; {
+  console.log(i, urun);
+});</pre>
+
+    <div class="hint">
+      <strong>Soru:</strong> Neden <code>i &lt; length</code> yazıyoruz, <code>&lt;=</code> değil?
+      <br>(İndex 0'dan başlar. 3 elemanlı dizide index'ler 0, 1, 2. <code>length = 3</code> ama 3 diye bir index yok.)
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <section>
+    <h2>3. Asıl büyü: Diziden DOM'a yazmak</h2>
+    <p>Aşağıda boş bir <code>&lt;ul&gt;</code> var. Her ürünü tek tek içine <code>&lt;li&gt;</code> olarak ekleyeceğiz.
+    </p>
+
+    <button class="primary" onclick="bolum3_ciz()">🎨 Çiz</button>
+    <button onclick="bolum3_ekle()">➕ Ürün ekle (push + yeniden çiz)</button>
+    <button class="danger" onclick="bolum3_bosalt()">🧹 Diziyi boşalt</button>
+
+    <ul id="liste">
+    </ul>
+
+    <pre>const liste = document.querySelector("#liste");
+
+function ciz() {
+  liste.innerHTML = "";           <span style="color:#2980b9">// önce temizle</span>
+  urunler.forEach((urun) =&gt; {
+    const li = document.createElement("li");
+    li.textContent = urun;        <span style="color:#2980b9">// güvenli: innerHTML değil</span>
+    liste.appendChild(li);
+  });
+}</pre>
+
+    <div class="hint success">
+      <strong>Akış:</strong> <em>Önce diziyi değiştir, sonra çiz.</em> Doğru olan her zaman dizi — DOM sadece onun
+      yansıması.
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <section>
+    <h2>4. Mini Proje: Alışveriş Listesi</h2>
+    <p>Hepsi bir arada: input + event + dizi + forEach + DOM + sil butonu.</p>
+
+    <div class="row">
+      <input id="alisveris-input" type="text" placeholder="Bir ürün yaz..." />
+      <button class="primary" id="alisveris-ekle">Ekle</button>
+    </div>
+    <ul id="alisveris"></ul>
+
+    <div class="hint">
+      <strong>Ev ödevi:</strong>
+      <ul style="margin: 6px 0;">
+        <li>"Tümünü sil" butonu ekle.</li>
+        <li>Her ürünün yanına "✓ Aldım" işareti koy (tıklayınca üstü çizilsin).</li>
+        <li>(Zor) <code>localStorage</code>'a kaydet, sayfa yenilense bile kaybolmasın.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <section>
+    <h2>Kapanış</h2>
+    <ul>
+      <li>Veri ayrı, görünüm ayrı. Görünüm veriden üretilir.</li>
+      <li><code>forEach</code> ile diziyi gez, her eleman için <code>createElement</code> + <code>appendChild</code>.
+      </li>
+      <li>Değişiklikte önce diziyi güncelle, sonra tekrar çiz.</li>
+      <li><strong>Haberiniz olsun:</strong> İleride React'e geçtiğimizde aynı şeyi <code>.map()</code> ile yapacağız.
+        Bugünün mantığı orada da geçerli.</li>
+    </ul>
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
